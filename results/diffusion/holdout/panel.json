@@ -1,0 +1,164 @@
+[
+  {
+    "prompt": "in Scotland. I suspect that",
+    "target_id": "b09-696z-07",
+    "ref_id": "k03-139z-05",
+    "ref_writer": "10088",
+    "seed": 17,
+    "scenario": "matched",
+    "artifact": "panel-0-0.npz"
+  },
+  {
+    "prompt": "in Scotland. I suspect that",
+    "target_id": "b09-696z-07",
+    "ref_id": "k04-324z-01",
+    "ref_writer": "10096",
+    "seed": 17,
+    "scenario": "swap_writer",
+    "artifact": "panel-0-1.npz"
+  },
+  {
+    "prompt": "Glancing at Lucia he",
+    "target_id": "k04-324z-01",
+    "ref_id": "k03-139z-05",
+    "ref_writer": "10088",
+    "seed": 17,
+    "scenario": "swap_prompt",
+    "artifact": "panel-0-2.npz"
+  },
+  {
+    "prompt": "Glancing at Lucia he",
+    "target_id": "k04-324z-01",
+    "ref_id": "p06-664z-01",
+    "ref_writer": "10096",
+    "seed": 18,
+    "scenario": "matched",
+    "artifact": "panel-1-0.npz"
+  },
+  {
+    "prompt": "Glancing at Lucia he",
+    "target_id": "k04-324z-01",
+    "ref_id": "b09-696z-07",
+    "ref_writer": "10088",
+    "seed": 18,
+    "scenario": "swap_writer",
+    "artifact": "panel-1-1.npz"
+  },
+  {
+    "prompt": "in Scotland. I suspect that",
+    "target_id": "b09-696z-07",
+    "ref_id": "p06-664z-01",
+    "ref_writer": "10096",
+    "seed": 18,
+    "scenario": "swap_prompt",
+    "artifact": "panel-1-2.npz"
+  },
+  {
+    "prompt": "happend to be a one-year-",
+    "target_id": "c10-585z-04",
+    "ref_id": "m01-082z-06",
+    "ref_writer": "10053",
+    "seed": 19,
+    "scenario": "matched",
+    "artifact": "panel-2-0.npz"
+  },
+  {
+    "prompt": "happend to be a one-year-",
+    "target_id": "c10-585z-04",
+    "ref_id": "b09-696z-07",
+    "ref_writer": "10088",
+    "seed": 19,
+    "scenario": "swap_writer",
+    "artifact": "panel-2-1.npz"
+  },
+  {
+    "prompt": "in Scotland. I suspect that",
+    "target_id": "b09-696z-07",
+    "ref_id": "m01-082z-06",
+    "ref_writer": "10053",
+    "seed": 19,
+    "scenario": "swap_prompt",
+    "artifact": "panel-2-2.npz"
+  },
+  {
+    "prompt": "weather conditions dictated.",
+    "target_id": "n03-196z-08",
+    "ref_id": "e01-060z-03",
+    "ref_writer": "10089",
+    "seed": 20,
+    "scenario": "matched",
+    "artifact": "panel-3-0.npz"
+  },
+  {
+    "prompt": "weather conditions dictated.",
+    "target_id": "n03-196z-08",
+    "ref_id": "b09-696z-07",
+    "ref_writer": "10088",
+    "seed": 20,
+    "scenario": "swap_writer",
+    "artifact": "panel-3-1.npz"
+  },
+  {
+    "prompt": "in Scotland. I suspect that",
+    "target_id": "b09-696z-07",
+    "ref_id": "e01-060z-03",
+    "ref_writer": "10089",
+    "seed": 20,
+    "scenario": "swap_prompt",
+    "artifact": "panel-3-2.npz"
+  },
+  {
+    "prompt": "acid for fifteen minutes.",
+    "target_id": "j04-230z-09",
+    "ref_id": "b04-229z-04",
+    "ref_writer": "10132",
+    "seed": 21,
+    "scenario": "matched",
+    "artifact": "panel-4-0.npz"
+  },
+  {
+    "prompt": "acid for fifteen minutes.",
+    "target_id": "j04-230z-09",
+    "ref_id": "b09-696z-07",
+    "ref_writer": "10088",
+    "seed": 21,
+    "scenario": "swap_writer",
+    "artifact": "panel-4-1.npz"
+  },
+  {
+    "prompt": "in Scotland. I suspect that",
+    "target_id": "b09-696z-07",
+    "ref_id": "b04-229z-04",
+    "ref_writer": "10132",
+    "seed": 21,
+    "scenario": "swap_prompt",
+    "artifact": "panel-4-2.npz"
+  },
+  {
+    "prompt": "drugs. On November 9",
+    "target_id": "b09-724z-03",
+    "ref_id": "b09-724z-07",
+    "ref_writer": "10089",
+    "seed": 22,
+    "scenario": "matched",
+    "artifact": "panel-5-0.npz"
+  },
+  {
+    "prompt": "drugs. On November 9",
+    "target_id": "b09-724z-03",
+    "ref_id": "b09-696z-07",
+    "ref_writer": "10088",
+    "seed": 22,
+    "scenario": "swap_writer",
+    "artifact": "panel-5-1.npz"
+  },
+  {
+    "prompt": "in Scotland. I suspect that",
+    "target_id": "b09-696z-07",
+    "ref_id": "b09-724z-07",
+    "ref_writer": "10089",
+    "seed": 22,
+    "scenario": "swap_prompt",
+    "artifact": "panel-5-2.npz"
+  }
+]

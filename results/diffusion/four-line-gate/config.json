@@ -1,0 +1,66 @@
+{
+  "batch_size": 4,
+  "cfg_drop_rate": 0.1,
+  "cfg_scale": 1.0,
+  "cuda": "13.0",
+  "d_model": 96,
+  "dataset_sha256": "cf1ee46aabd5e0dca4fa3c5d6d8a2d7b0115a7fbb408e4f2cf24cbd22ce48c0f",
+  "diffusion_timesteps": 1000,
+  "downsample_factor": 4,
+  "epochs": 1,
+  "experiment_id": "iam-diffusion-four-line-20261128185354",
+  "git_sha": "9b8eebb186de18a7c115e0876d7a6c9b8a4aa59c",
+  "gpu": "Tesla T4",
+  "grad_clip": 1.0,
+  "hypothesis": "Test whether the prediction target permits readable handwriting from pure noise.",
+  "latent_dim": 128,
+  "latent_scale_factor": 5.7861,
+  "learning_rate": 0.0002,
+  "mean_dx": 8.1534,
+  "mean_dy": 0.1262,
+  "mode": "smoke",
+  "nhead": 4,
+  "num_dit_layers": 3,
+  "num_gaussians": 20,
+  "num_local_style_tokens": 4,
+  "optimizer_steps": 2400,
+  "panel": [
+    {
+      "prompt": "The writing instrument was a",
+      "ref_id": "d01-044z-04",
+      "target_id": "d01-044z-01"
+    },
+    {
+      "prompt": "compartment of the car.",
+      "ref_id": "r08-631z-01",
+      "target_id": "p04-460z-05"
+    },
+    {
+      "prompt": "I shall be dead.",
+      "ref_id": "h10-415z-01",
+      "target_id": "n08-073z-05"
+    },
+    {
+      "prompt": "to perform an introduction",
+      "ref_id": "l03-247z-07",
+      "target_id": "f08-466z-05"
+    }
+  ],
+  "parent": "iam-vae-baseline-20261128164757",
+  "prediction": "x0",
+  "rho_max": 0.995,
+  "sampling_steps": 64,
+  "seed": 17,
+  "sigma_min": 0.001,
+  "source_hashes": {
+    "diffusion_audit.py": "3af32d9b7f3784e94fd3a76460379e8ce990d26c7d15ad208e00954d4cb113ec",
+    "generator.py": "f71b40380fb15f060fbdf825d406785305ae3684f6e0109646095966b339fd57",
+    "legacy.py": "73781e29a87afbe2a7736e33dee0de65e5bc642c68954aeed88b579083feb373",
+    "vae_audit.py": "9e2db239521207052052118f31ce7f4cdb8af01351116965521417bd7acf0be6"
+  },
+  "std_dx": 41.9146,
+  "std_dy": 36.9429,
+  "torch": "2.11.0+cu130",
+  "vae_sha256": "91b9c9ee3a99e337743b6393277e0b7355ceeb7872e861ab78cfd89346358688",
+  "wall_limit_seconds": 3600
+}

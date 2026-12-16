@@ -1,0 +1,6 @@
+{
+  "state": "complete",
+  "checkpoint_sha256": "dda73627ca8ab8c5aa9bfcc6668443724901e9ab9f6ccd5565648fe2ae705a27",
+  "quality": "requires visual verification",
+  "scope": "four training lines, oracle target length"
+}

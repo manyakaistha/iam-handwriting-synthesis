@@ -1,0 +1,6 @@
+{
+  "state": "complete",
+  "steps": 18150,
+  "checkpoint_sha256": "58096ced651aff35119ae7b2bb2be2205e7884d60088c0ac6c49036f0f42056f",
+  "quality": "requires inspection of held-out renders"
+}

@@ -1,0 +1,2811 @@
+{
+ "schema": 1,
+ "source_roots": {
+  "PRIV": "private results tree, Dec 1-5 2026 (experiments.tsv, diagnostics/, runs/)",
+  "SAMPLER": "private results tree, Dec 6 2026 sampler repair (runs/tf-sampler-20261206/)",
+  "DEV": "development code tree with research notes (prose only)",
+  "NB": "original Sep 2026 notebook, cells/NN/{source.py,outputs.json}",
+  "REPO": "this repository",
+  "DIFFUSION_AUDIT": "downloaded Kaggle output dirs for the diffusion gates (four/audit, hold/audit)"
+ },
+ "lstm": {
+  "audit80": {
+   "note": "80-line teacher-forced audit: 40 train-writer + 40 held-writer lines. text_gap = shuffled-text NLL minus matched-text NLL (higher means the model uses the text). raw_nll in raw units (nats per point plus offset).",
+   "epoch46_reference": {
+    "source": "PRIV:diagnostics/phase01-reference-fit-80-20261201201443/summary.json",
+    "source_kind": "json",
+    "n_lines": 80,
+    "raw_nll": 5.565245,
+    "text_gap": 0.3717,
+    "text_gap_min": 0.198815,
+    "frac_matched_wins": 1.0,
+    "p_lift_at_lifts": 0.601933,
+    "p_lift_at_nonlifts": 0.018109,
+    "held_writers_only": {
+     "n_lines": 40,
+     "raw_nll": 5.605069,
+     "text_gap": 0.371696,
+     "p_lift_at_lifts": 0.608891
+    }
+   },
+   "epoch46_warmstart": {
+    "source": "PRIV:diagnostics/phase1b-warmstart-audit-80-20261202120159/summary.json",
+    "source_kind": "json",
+    "n_lines": 80,
+    "raw_nll": 5.505883,
+    "text_gap": 0.390272,
+    "text_gap_min": 0.21608,
+    "frac_matched_wins": 1.0,
+    "p_lift_at_lifts": 0.610879,
+    "p_lift_at_nonlifts": 0.016348,
+    "held_writers_only": {
+     "n_lines": 40,
+     "raw_nll": 5.553714,
+     "text_gap": 0.383198,
+     "p_lift_at_lifts": 0.615891
+    }
+   },
+   "block1_best": {
+    "source": "PRIV:diagnostics/phase1b-b1-best-audit-80-20261202120159/summary.json",
+    "source_kind": "json",
+    "n_lines": 80,
+    "raw_nll": 5.650135,
+    "text_gap": 0.424235,
+    "text_gap_min": 0.155891,
+    "frac_matched_wins": 1.0,
+    "p_lift_at_lifts": 0.574614,
+    "p_lift_at_nonlifts": 0.017889,
+    "held_writers_only": {
+     "n_lines": 40,
+     "raw_nll": 5.768176,
+     "text_gap": 0.375527,
+     "p_lift_at_lifts": 0.560824
+    }
+   },
+   "block2_best": {
+    "source": "PRIV:diagnostics/phase1b-b2-best-audit-80-20261202153851/summary.json",
+    "source_kind": "json",
+    "n_lines": 80,
+    "raw_nll": 5.653521,
+    "text_gap": 0.439811,
+    "text_gap_min": 0.165922,
+    "frac_matched_wins": 1.0,
+    "p_lift_at_lifts": 0.590297,
+    "p_lift_at_nonlifts": 0.017528,
+    "held_writers_only": {
+     "n_lines": 40,
+     "raw_nll": 5.789778,
+     "text_gap": 0.374751,
+     "p_lift_at_lifts": 0.576794
+    }
+   }
+  },
+  "training": {
+   "note": "Held-writer validation NLL (nats per point, lower is better) against optimizer step. Block 2 resumes Block 1 best.pt; its history file repeats the Block 1 prefix, so steps beyond 6119 are the continuation.",
+   "block1": {
+    "source": "PRIV:runs/job-phase1b-block1-20261202040036/output/from_scratch_block1/val_history.json",
+    "source_kind": "json",
+    "config": {
+     "optimizer": "rmsprop",
+     "lr": 0.0001,
+     "eps": 0.0001,
+     "batch": 64,
+     "global_batch": 64,
+     "loss_reduction": "line",
+     "clip_norm": 10000.0,
+     "precision": "fp32",
+     "bucketed": true,
+     "width": 400,
+     "seed": 17,
+     "max_steps": 0,
+     "epochs": 80,
+     "num_train": 9730,
+     "num_validation": 1081,
+     "held_out_writers": [
+      "10031",
+      "10053",
+      "10069",
+      "10088",
+      "10089",
+      "10096",
+      "10099",
+      "10102",
+      "10106",
+      "10118",
+      "10123",
+      "10131",
+      "10132",
+      "10153",
+      "10158",
+      "10163",
+      "10194",
+      "10205",
+      "10216",
+      "10221"
+     ]
+    },
+    "val_history": [
+     {
+      "step": 0,
+      "epoch": 0,
+      "val_nll": 3.364241,
+      "val_xy_nll": 2.674681,
+      "val_pen_bce": 0.689559
+     },
+     {
+      "step": 500,
+      "epoch": 3,
+      "val_nll": -1.181443,
+      "val_xy_nll": -1.323853,
+      "val_pen_bce": 0.14241
+     },
+     {
+      "step": 1000,
+      "epoch": 6,
+      "val_nll": -1.361772,
+      "val_xy_nll": -1.486788,
+      "val_pen_bce": 0.125016
+     },
+     {
+      "step": 1500,
+      "epoch": 9,
+      "val_nll": -1.534796,
+      "val_xy_nll": -1.620016,
+      "val_pen_bce": 0.08522
+     },
+     {
+      "step": 2000,
+      "epoch": 13,
+      "val_nll": -1.599949,
+      "val_xy_nll": -1.681522,
+      "val_pen_bce": 0.081573
+     },
+     {
+      "step": 2500,
+      "epoch": 16,
+      "val_nll": -1.658398,
+      "val_xy_nll": -1.735724,
+      "val_pen_bce": 0.077325
+     },
+     {
+      "step": 3000,
+      "epoch": 19,
+      "val_nll": -1.640022,
+      "val_xy_nll": -1.714693,
+      "val_pen_bce": 0.074671
+     },
+     {
+      "step": 3500,
+      "epoch": 22,
+      "val_nll": -1.700991,
+      "val_xy_nll": -1.774747,
+      "val_pen_bce": 0.073755
+     },
+     {
+      "step": 4000,
+      "epoch": 26,
+      "val_nll": -1.720142,
+      "val_xy_nll": -1.792998,
+      "val_pen_bce": 0.072856
+     },
+     {
+      "step": 4500,
+      "epoch": 29,
+      "val_nll": -1.716212,
+      "val_xy_nll": -1.789491,
+      "val_pen_bce": 0.073279
+     },
+     {
+      "step": 5000,
+      "epoch": 32,
+      "val_nll": -1.720608,
+      "val_xy_nll": -1.792434,
+      "val_pen_bce": 0.071826
+     },
+     {
+      "step": 5500,
+      "epoch": 35,
+      "val_nll": -1.733377,
+      "val_xy_nll": -1.804306,
+      "val_pen_bce": 0.070929
+     },
+     {
+      "step": 6000,
+      "epoch": 39,
+      "val_nll": -1.720952,
+      "val_xy_nll": -1.792792,
+      "val_pen_bce": 0.07184
+     },
+     {
+      "step": 6119,
+      "epoch": 39,
+      "val_nll": -1.734236,
+      "val_xy_nll": -1.805071,
+      "val_pen_bce": 0.070835
+     }
+    ]
+   },
+   "block2": {
+    "source": "PRIV:runs/job-phase1b-block2-20261202065849/output/from_scratch_block2/val_history.json",
+    "source_kind": "json",
+    "config": {
+     "optimizer": "rmsprop",
+     "lr": 3e-05,
+     "eps": 0.0001,
+     "batch": 64,
+     "global_batch": 64,
+     "loss_reduction": "line",
+     "clip_norm": 10000.0,
+     "precision": "fp32",
+     "bucketed": true,
+     "width": 400,
+     "seed": 17,
+     "max_steps": 0,
+     "epochs": 100,
+     "num_train": 9730,
+     "num_validation": 1081,
+     "held_out_writers": [
+      "10031",
+      "10053",
+      "10069",
+      "10088",
+      "10089",
+      "10096",
+      "10099",
+      "10102",
+      "10106",
+      "10118",
+      "10123",
+      "10131",
+      "10132",
+      "10153",
+      "10158",
+      "10163",
+      "10194",
+      "10205",
+      "10216",
+      "10221"
+     ],
+     "override_lr": true,
+     "input_noise_std": 0.03,
+     "parent_best_validation_nll": -1.734236017333308
+    },
+    "val_history": [
+     {
+      "step": 0,
+      "epoch": 0,
+      "val_nll": 3.364241,
+      "val_xy_nll": 2.674681,
+      "val_pen_bce": 0.689559
+     },
+     {
+      "step": 500,
+      "epoch": 3,
+      "val_nll": -1.181443,
+      "val_xy_nll": -1.323853,
+      "val_pen_bce": 0.14241
+     },
+     {
+      "step": 1000,
+      "epoch": 6,
+      "val_nll": -1.361772,
+      "val_xy_nll": -1.486788,
+      "val_pen_bce": 0.125016
+     },
+     {
+      "step": 1500,
+      "epoch": 9,
+      "val_nll": -1.534796,
+      "val_xy_nll": -1.620016,
+      "val_pen_bce": 0.08522
+     },
+     {
+      "step": 2000,
+      "epoch": 13,
+      "val_nll": -1.599949,
+      "val_xy_nll": -1.681522,
+      "val_pen_bce": 0.081573
+     },
+     {
+      "step": 2500,
+      "epoch": 16,
+      "val_nll": -1.658398,
+      "val_xy_nll": -1.735724,
+      "val_pen_bce": 0.077325
+     },
+     {
+      "step": 3000,
+      "epoch": 19,
+      "val_nll": -1.640022,
+      "val_xy_nll": -1.714693,
+      "val_pen_bce": 0.074671
+     },
+     {
+      "step": 3500,
+      "epoch": 22,
+      "val_nll": -1.700991,
+      "val_xy_nll": -1.774747,
+      "val_pen_bce": 0.073755
+     },
+     {
+      "step": 4000,
+      "epoch": 26,
+      "val_nll": -1.720142,
+      "val_xy_nll": -1.792998,
+      "val_pen_bce": 0.072856
+     },
+     {
+      "step": 4500,
+      "epoch": 29,
+      "val_nll": -1.716212,
+      "val_xy_nll": -1.789491,
+      "val_pen_bce": 0.073279
+     },
+     {
+      "step": 5000,
+      "epoch": 32,
+      "val_nll": -1.720608,
+      "val_xy_nll": -1.792434,
+      "val_pen_bce": 0.071826
+     },
+     {
+      "step": 5500,
+      "epoch": 35,
+      "val_nll": -1.733377,
+      "val_xy_nll": -1.804306,
+      "val_pen_bce": 0.070929
+     },
+     {
+      "step": 6000,
+      "epoch": 39,
+      "val_nll": -1.720952,
+      "val_xy_nll": -1.792792,
+      "val_pen_bce": 0.07184
+     },
+     {
+      "step": 6119,
+      "epoch": 39,
+      "val_nll": -1.734236,
+      "val_xy_nll": -1.805071,
+      "val_pen_bce": 0.070835
+     },
+     {
+      "step": 6500,
+      "epoch": 42,
+      "val_nll": -1.715613,
+      "val_xy_nll": -1.787062,
+      "val_pen_bce": 0.07145
+     },
+     {
+      "step": 7000,
+      "epoch": 45,
+      "val_nll": -1.709408,
+      "val_xy_nll": -1.781296,
+      "val_pen_bce": 0.071888
+     },
+     {
+      "step": 7500,
+      "epoch": 49,
+      "val_nll": -1.705905,
+      "val_xy_nll": -1.777106,
+      "val_pen_bce": 0.071201
+     },
+     {
+      "step": 8000,
+      "epoch": 52,
+      "val_nll": -1.698642,
+      "val_xy_nll": -1.77021,
+      "val_pen_bce": 0.071568
+     },
+     {
+      "step": 8500,
+      "epoch": 55,
+      "val_nll": -1.697438,
+      "val_xy_nll": -1.76929,
+      "val_pen_bce": 0.071852
+     },
+     {
+      "step": 9000,
+      "epoch": 58,
+      "val_nll": -1.695418,
+      "val_xy_nll": -1.76727,
+      "val_pen_bce": 0.071852
+     },
+     {
+      "step": 9500,
+      "epoch": 62,
+      "val_nll": -1.678781,
+      "val_xy_nll": -1.750854,
+      "val_pen_bce": 0.072072
+     },
+     {
+      "step": 10000,
+      "epoch": 65,
+      "val_nll": -1.684756,
+      "val_xy_nll": -1.757046,
+      "val_pen_bce": 0.07229
+     },
+     {
+      "step": 10500,
+      "epoch": 68,
+      "val_nll": -1.677636,
+      "val_xy_nll": -1.750464,
+      "val_pen_bce": 0.072829
+     },
+     {
+      "step": 10709,
+      "epoch": 69,
+      "val_nll": -1.675438,
+      "val_xy_nll": -1.748114,
+      "val_pen_bce": 0.072676
+     }
+    ],
+    "resume_step": 6119
+   },
+   "warmstart_epoch46": {
+    "source": "PRIV:runs/job-phase1b-block1-20261202040036/output/warmstart_epoch46/val_history.json",
+    "source_kind": "json",
+    "val_history": [
+     {
+      "step": 0,
+      "epoch": 0,
+      "val_nll": -1.839882,
+      "val_xy_nll": -1.905546,
+      "val_pen_bce": 0.065665
+     },
+     {
+      "step": 50,
+      "epoch": 0,
+      "val_nll": -1.878143,
+      "val_xy_nll": -1.939062,
+      "val_pen_bce": 0.06092
+     },
+     {
+      "step": 100,
+      "epoch": 0,
+      "val_nll": -1.88315,
+      "val_xy_nll": -1.943431,
+      "val_pen_bce": 0.060281
+     },
+     {
+      "step": 150,
+      "epoch": 0,
+      "val_nll": -1.884203,
+      "val_xy_nll": -1.944254,
+      "val_pen_bce": 0.060051
+     },
+     {
+      "step": 153,
+      "epoch": 1,
+      "val_nll": -1.88567,
+      "val_xy_nll": -1.945703,
+      "val_pen_bce": 0.060032
+     }
+    ]
+   }
+  },
+  "phase2_held_writer_eval": [
+   {
+    "label": "Epoch_46 warm-start, bias auto",
+    "source": "PRIV:diagnostics/phase2-warmstart-epoch46-20261202064142/summary.json",
+    "source_kind": "json",
+    "bias": 0.75,
+    "n_prompts": 20,
+    "seeds": [
+     101,
+     202,
+     303
+    ],
+    "n": 60,
+    "cer_mean": 0.204376,
+    "cer_median": 0.136646,
+    "cer_p90": 0.571429,
+    "clean_stop": 0.683333,
+    "loop": 0.333333,
+    "cutoff": 0.316667,
+    "wer_mean": 0.710794,
+    "drift_abs_deg": 3.479571,
+    "points_per_char": 33.561708,
+    "bias_sweep": [
+     {
+      "bias": 0.5,
+      "n": 8,
+      "cer_mean": 0.296288,
+      "cer_median": 0.139881,
+      "clean_stop": 0.5,
+      "loop": 0.5
+     },
+     {
+      "bias": 0.75,
+      "n": 8,
+      "cer_mean": 0.099455,
+      "cer_median": 0.096467,
+      "clean_stop": 0.875,
+      "loop": 0.25
+     },
+     {
+      "bias": 1.0,
+      "n": 8,
+      "cer_mean": 0.251646,
+      "cer_median": 0.165217,
+      "clean_stop": 0.625,
+      "loop": 0.375
+     },
+     {
+      "bias": 1.25,
+      "n": 8,
+      "cer_mean": 0.217592,
+      "cer_median": 0.196154,
+      "clean_stop": 0.25,
+      "loop": 0.75
+     }
+    ]
+   },
+   {
+    "label": "Block 1 best, bias auto",
+    "source": "PRIV:diagnostics/phase2-from-scratch-b1-20261202063948/summary.json",
+    "source_kind": "json",
+    "bias": 0.75,
+    "n_prompts": 20,
+    "seeds": [
+     101,
+     202,
+     303
+    ],
+    "n": 60,
+    "cer_mean": 0.108653,
+    "cer_median": 0.097561,
+    "cer_p90": 0.25,
+    "clean_stop": 0.9,
+    "loop": 0.066667,
+    "cutoff": 0.066667,
+    "wer_mean": 0.667143,
+    "drift_abs_deg": 1.927694,
+    "points_per_char": 30.381494,
+    "bias_sweep": [
+     {
+      "bias": 0.5,
+      "n": 8,
+      "cer_mean": 0.104146,
+      "cer_median": 0.036458,
+      "clean_stop": 1.0,
+      "loop": 0.0
+     },
+     {
+      "bias": 0.75,
+      "n": 8,
+      "cer_mean": 0.103148,
+      "cer_median": 0.114177,
+      "clean_stop": 1.0,
+      "loop": 0.0
+     },
+     {
+      "bias": 1.0,
+      "n": 8,
+      "cer_mean": 0.133394,
+      "cer_median": 0.127717,
+      "clean_stop": 0.75,
+      "loop": 0.125
+     },
+     {
+      "bias": 1.25,
+      "n": 8,
+      "cer_mean": 0.120028,
+      "cer_median": 0.112092,
+      "clean_stop": 0.875,
+      "loop": 0.125
+     }
+    ]
+   },
+   {
+    "label": "Block 2 best, bias auto",
+    "source": "PRIV:diagnostics/phase2-from-scratch-b2-20261202153945/summary.json",
+    "source_kind": "json",
+    "bias": 0.75,
+    "n_prompts": 20,
+    "seeds": [
+     101,
+     202,
+     303
+    ],
+    "n": 60,
+    "cer_mean": 0.134642,
+    "cer_median": 0.0482,
+    "cer_p90": 0.333333,
+    "clean_stop": 0.816667,
+    "loop": 0.183333,
+    "cutoff": 0.116667,
+    "wer_mean": 0.653016,
+    "drift_abs_deg": 2.963619,
+    "points_per_char": 30.950656,
+    "bias_sweep": [
+     {
+      "bias": 0.5,
+      "n": 8,
+      "cer_mean": 0.075338,
+      "cer_median": 0.033482,
+      "clean_stop": 1.0,
+      "loop": 0.0
+     },
+     {
+      "bias": 0.75,
+      "n": 8,
+      "cer_mean": 0.063217,
+      "cer_median": 0.033482,
+      "clean_stop": 0.875,
+      "loop": 0.0
+     },
+     {
+      "bias": 1.0,
+      "n": 8,
+      "cer_mean": 0.082562,
+      "cer_median": 0.069196,
+      "clean_stop": 1.0,
+      "loop": 0.0
+     },
+     {
+      "bias": 1.25,
+      "n": 8,
+      "cer_mean": 0.149618,
+      "cer_median": 0.059295,
+      "clean_stop": 0.875,
+      "loop": 0.125
+     }
+    ]
+   },
+   {
+    "label": "Block 2 last, bias auto",
+    "source": "PRIV:diagnostics/phase2-from-scratch-b2-last-20261202154410/summary.json",
+    "source_kind": "json",
+    "bias": 1.25,
+    "n_prompts": 20,
+    "seeds": [
+     101,
+     202,
+     303
+    ],
+    "n": 60,
+    "cer_mean": 0.108605,
+    "cer_median": 0.0482,
+    "cer_p90": 0.243902,
+    "clean_stop": 0.816667,
+    "loop": 0.2,
+    "cutoff": 0.116667,
+    "wer_mean": 0.619603,
+    "drift_abs_deg": 3.192211,
+    "points_per_char": 29.195191,
+    "bias_sweep": [
+     {
+      "bias": 0.5,
+      "n": 8,
+      "cer_mean": 0.084385,
+      "cer_median": 0.052083,
+      "clean_stop": 0.875,
+      "loop": 0.125
+     },
+     {
+      "bias": 0.75,
+      "n": 8,
+      "cer_mean": 0.07155,
+      "cer_median": 0.033482,
+      "clean_stop": 0.875,
+      "loop": 0.0
+     },
+     {
+      "bias": 1.0,
+      "n": 8,
+      "cer_mean": 0.100105,
+      "cer_median": 0.059295,
+      "clean_stop": 0.875,
+      "loop": 0.125
+     },
+     {
+      "bias": 1.25,
+      "n": 8,
+      "cer_mean": 0.070792,
+      "cer_median": 0.03869,
+      "clean_stop": 0.875,
+      "loop": 0.0
+     }
+    ]
+   },
+   {
+    "label": "Block 2 best, bias 1.0",
+    "source": "PRIV:diagnostics/phase2-from-scratch-b2-best-b1.0-20261202154528/summary.json",
+    "source_kind": "json",
+    "bias": 1.0,
+    "n_prompts": 20,
+    "seeds": [
+     101,
+     202,
+     303
+    ],
+    "n": 60,
+    "cer_mean": 0.115338,
+    "cer_median": 0.05719,
+    "cer_p90": 0.266667,
+    "clean_stop": 0.866667,
+    "loop": 0.15,
+    "cutoff": 0.1,
+    "wer_mean": 0.609861,
+    "drift_abs_deg": 1.743506,
+    "points_per_char": 30.839085
+   },
+   {
+    "label": "Block 2 best, bias 0.5 (winner)",
+    "source": "PRIV:diagnostics/phase2-from-scratch-b2-best-b0.5-20261202154628/summary.json",
+    "source_kind": "json",
+    "bias": 0.5,
+    "n_prompts": 20,
+    "seeds": [
+     101,
+     202,
+     303
+    ],
+    "n": 60,
+    "cer_mean": 0.097411,
+    "cer_median": 0.044643,
+    "cer_p90": 0.292683,
+    "clean_stop": 0.916667,
+    "loop": 0.116667,
+    "cutoff": 0.083333,
+    "wer_mean": 0.636825,
+    "drift_abs_deg": 1.384251,
+    "points_per_char": 28.827864
+   }
+  ],
+  "phase2_held_writer_eval_protocol": "20 held-out-writer prompts x 3 seeds (101, 202, 303) = 60 samples; TrOCR microsoft/trocr-base-handwritten on Mac CPU; bias chosen on this same panel (no separate dev panel).",
+  "trocr_baselines": {
+   "source": "PRIV:diagnostics/phase01-epoch46-trocr-20261201201237/summary.json",
+   "source_kind": "json",
+   "real_iam_held": {
+    "n": 40,
+    "cer_mean": 0.062515,
+    "cer_median": 0.054887,
+    "cer_p90": 0.130415
+   },
+   "epoch46_generated": {
+    "n": 30,
+    "bias": 1.0,
+    "cer_mean": 0.099275,
+    "cer_median": 0.060976,
+    "clean_stop": 0.933333,
+    "hit_cap": 0.066667
+   },
+   "epoch46_shuffled_prompt_cer_mean": 0.884482,
+   "bias_for_epoch46_generated": "1.0 per experiments.tsv (recipe_diff column), not recorded in summary.json"
+  },
+  "optimizer_batch_ab_4arm": {
+   "note": "Phase 0.4 four-arm A/B (NOT a clean loss-reduction A/B). Four CPU arms on a 256-line train subset, 6400 seen lines max. The arms differ in loss reduction AND optimizer: sum/lines + RMSprop(1e-4, eps 1e-4, no clip) versus point-mean + AdamW(1e-3, clip 10). step_shrink is the logged per-module ratio of realized to nominal step size. The 2-5% step figure quoted in prose comes from the earlier root-cause analysis, not from these arms.",
+   "arms": [
+    {
+     "arm": "adamw-point-b16",
+     "source": "PRIV:diagnostics/phase04-ab-adamw-point-b16-20261201203000/rows.json",
+     "source_kind": "json",
+     "loss_reduction": "point",
+     "optimizer": "adamw",
+     "lr": 0.001,
+     "eps": 1e-08,
+     "clip_norm": 10.0,
+     "batch": 16,
+     "updates": 400,
+     "seen_lines": 6400,
+     "init_val_nll": 3.867912,
+     "final_val_nll": -0.616637,
+     "step_shrink": {
+      "lstm1": 0.979042,
+      "lstm2": 0.988318,
+      "lstm3": 0.988086,
+      "window": 0.999966,
+      "mixture": 0.99996
+     },
+     "val_nll_curve": [
+      {
+       "update": 0,
+       "seen_lines": 0,
+       "val_nll": 3.867912
+      },
+      {
+       "update": 50,
+       "seen_lines": 800,
+       "val_nll": 1.598812
+      },
+      {
+       "update": 100,
+       "seen_lines": 1600,
+       "val_nll": 0.070826
+      },
+      {
+       "update": 150,
+       "seen_lines": 2400,
+       "val_nll": -0.381669
+      },
+      {
+       "update": 200,
+       "seen_lines": 3200,
+       "val_nll": -0.507674
+      },
+      {
+       "update": 250,
+       "seen_lines": 4000,
+       "val_nll": -0.511248
+      },
+      {
+       "update": 300,
+       "seen_lines": 4800,
+       "val_nll": -0.597075
+      },
+      {
+       "update": 350,
+       "seen_lines": 5600,
+       "val_nll": -0.615978
+      },
+      {
+       "update": 400,
+       "seen_lines": 6400,
+       "val_nll": -0.616637
+      }
+     ]
+    },
+    {
+     "arm": "adamw-point-b64",
+     "source": "PRIV:diagnostics/phase04-ab-adamw-point-b64-20261201203747/rows.json",
+     "source_kind": "json",
+     "loss_reduction": "point",
+     "optimizer": "adamw",
+     "lr": 0.001,
+     "eps": 1e-08,
+     "clip_norm": 10.0,
+     "batch": 64,
+     "updates": 100,
+     "seen_lines": 6400,
+     "init_val_nll": 3.867912,
+     "final_val_nll": -0.179422,
+     "step_shrink": {
+      "lstm1": 0.978782,
+      "lstm2": 0.988013,
+      "lstm3": 0.987846,
+      "window": 0.999958,
+      "mixture": 0.999948
+     },
+     "val_nll_curve": [
+      {
+       "update": 0,
+       "seen_lines": 0,
+       "val_nll": 3.867912
+      },
+      {
+       "update": 25,
+       "seen_lines": 1600,
+       "val_nll": 1.881291
+      },
+      {
+       "update": 50,
+       "seen_lines": 3200,
+       "val_nll": 1.261322
+      },
+      {
+       "update": 75,
+       "seen_lines": 4800,
+       "val_nll": 0.346173
+      },
+      {
+       "update": 100,
+       "seen_lines": 6400,
+       "val_nll": -0.179422
+      }
+     ]
+    },
+    {
+     "arm": "rmsprop-line-b16",
+     "source": "PRIV:diagnostics/phase04-ab-rmsprop-line-b16-20261201202949/rows.json",
+     "source_kind": "json",
+     "loss_reduction": "line",
+     "optimizer": "rmsprop",
+     "lr": 0.0001,
+     "eps": 0.0001,
+     "clip_norm": null,
+     "batch": 16,
+     "updates": 400,
+     "seen_lines": 6400,
+     "init_val_nll": 3.867912,
+     "final_val_nll": -0.593678,
+     "step_shrink": {
+      "lstm1": 0.725258,
+      "lstm2": 0.704494,
+      "lstm3": 0.576696,
+      "window": 0.962469,
+      "mixture": 0.829776
+     },
+     "val_nll_curve": [
+      {
+       "update": 0,
+       "seen_lines": 0,
+       "val_nll": 3.867912
+      },
+      {
+       "update": 50,
+       "seen_lines": 800,
+       "val_nll": 1.126588
+      },
+      {
+       "update": 100,
+       "seen_lines": 1600,
+       "val_nll": -0.138671
+      },
+      {
+       "update": 150,
+       "seen_lines": 2400,
+       "val_nll": -0.394015
+      },
+      {
+       "update": 200,
+       "seen_lines": 3200,
+       "val_nll": -0.327215
+      },
+      {
+       "update": 250,
+       "seen_lines": 4000,
+       "val_nll": -0.542577
+      },
+      {
+       "update": 300,
+       "seen_lines": 4800,
+       "val_nll": -0.558342
+      },
+      {
+       "update": 350,
+       "seen_lines": 5600,
+       "val_nll": -0.58916
+      },
+      {
+       "update": 400,
+       "seen_lines": 6400,
+       "val_nll": -0.593678
+      }
+     ]
+    },
+    {
+     "arm": "rmsprop-line-b64",
+     "source": "PRIV:diagnostics/phase04-ab-rmsprop-line-b64-20261201203736/rows.json",
+     "source_kind": "json",
+     "loss_reduction": "line",
+     "optimizer": "rmsprop",
+     "lr": 0.0001,
+     "eps": 0.0001,
+     "clip_norm": null,
+     "batch": 64,
+     "updates": 100,
+     "seen_lines": 6400,
+     "init_val_nll": 3.867912,
+     "final_val_nll": -0.239135,
+     "step_shrink": {
+      "lstm1": 0.817882,
+      "lstm2": 0.807908,
+      "lstm3": 0.800054,
+      "window": 0.997292,
+      "mixture": 0.98014
+     },
+     "val_nll_curve": [
+      {
+       "update": 0,
+       "seen_lines": 0,
+       "val_nll": 3.867912
+      },
+      {
+       "update": 25,
+       "seen_lines": 1600,
+       "val_nll": 1.879496
+      },
+      {
+       "update": 50,
+       "seen_lines": 3200,
+       "val_nll": 1.198082
+      },
+      {
+       "update": 75,
+       "seen_lines": 4800,
+       "val_nll": -0.008083
+      },
+      {
+       "update": 100,
+       "seen_lines": 6400,
+       "val_nll": -0.239135
+      }
+     ]
+    }
+   ],
+   "prose_only": {
+    "source": "DEV:research/autoregressive-handwriting-plan.md",
+    "source_kind": "prose",
+    "claim": "point-mean loss under centered RMSprop eps=1e-4 took steps of 2-5% of nominal"
+   }
+  },
+  "loss_reduction_ab_clean": {
+   "source": "DEV:research/autoregressive-handwriting-plan.md",
+   "source_kind": "prose",
+   "section": "4. CPU A/B with only the recipe changed",
+   "script": "experiments/ab_loss_reduction.py",
+   "note": "Raw logs not retained; values transcribed from the research log. Identical across arms: RMSprop lr 1e-4 eps 1e-4, batch 16, seed-17 init, same batch order, same 256 train lines (<=450 points), 32 held-writer validation lines. Only the loss reduction differs. The point arm's clip was inert until update 297 (engaged on 41 of 381 updates afterwards).",
+   "arms": {
+    "point": {
+     "loss": "sum NLL / points, global clip 10",
+     "updates_total": 381,
+     "val_nll": {
+      "0": 3.725,
+      "100": 1.839,
+      "200": 1.65,
+      "300": 0.681,
+      "end": 0.119
+     },
+     "end_pen_bce": 0.195,
+     "step_shrink_update100": {
+      "lstm": [
+       0.007,
+       0.011
+      ],
+      "window": 0.13,
+      "mixture": 0.13
+     },
+     "step_shrink_end": {
+      "lstm": [
+       0.06,
+       0.07
+      ],
+      "window": 0.15,
+      "mixture": 0.06
+     }
+    },
+    "line": {
+     "loss": "sum NLL / lines, no clip",
+     "updates_total": 377,
+     "val_nll": {
+      "0": 3.725,
+      "100": -0.306,
+      "200": -0.625,
+      "300": -0.702,
+      "end": -0.692
+     },
+     "end_pen_bce": 0.17,
+     "step_shrink_update100": {
+      "lstm": [
+       0.78,
+       0.84
+      ],
+      "window": 1.0,
+      "mixture": 0.98
+     },
+     "step_shrink_end": {
+      "lstm": [
+       0.59,
+       0.75
+      ],
+      "window": 0.96,
+      "mixture": 0.85
+     }
+    }
+   }
+  }
+ },
+ "transformer": {
+  "waves": [
+   {
+    "label": "tf-w1-b_gh_d256_reg",
+    "source": "PRIV:diagnostics/eval-w1b-190813/summary.json",
+    "source_kind": "json",
+    "bias": 0.5,
+    "n_prompts": 40,
+    "seeds": [
+     1
+    ],
+    "n": 40,
+    "cer_mean": 0.791293,
+    "cer_median": 0.758098,
+    "clean_stop": 0.35,
+    "loop": 0.275,
+    "train_nll_tsv": null,
+    "val_nll_tsv": "-1.158",
+    "text_gap_tsv": "0.281 (1081 val, all lines)"
+   },
+   {
+    "label": "tf-w1m-e_gh_d256",
+    "source": "PRIV:diagnostics/eval-w1m-e_gh_d256-211151/summary.json",
+    "source_kind": "json",
+    "bias": 0.5,
+    "n_prompts": 40,
+    "seeds": [
+     1
+    ],
+    "n": 40,
+    "cer_mean": 0.549887,
+    "cer_median": 0.54607,
+    "clean_stop": 0.775,
+    "loop": 0.225,
+    "train_nll_tsv": "-1.508",
+    "val_nll_tsv": "-1.433",
+    "text_gap_tsv": "0.236 (1081 val)"
+   },
+   {
+    "label": "tf-w1m-h_gh_d256_hinge3",
+    "source": "PRIV:diagnostics/eval-w1m-h_gh_d256_hinge3-211153/summary.json",
+    "source_kind": "json",
+    "bias": 0.5,
+    "n_prompts": 40,
+    "seeds": [
+     1
+    ],
+    "n": 40,
+    "cer_mean": 0.507833,
+    "cer_median": 0.426409,
+    "clean_stop": 0.825,
+    "loop": 0.15,
+    "train_nll_tsv": null,
+    "val_nll_tsv": null,
+    "text_gap_tsv": null
+   },
+   {
+    "label": "tf-w1m-h_gh_d256_hinge3 (bias 0.75 re-eval)",
+    "source": "PRIV:diagnostics/eval-w1m-h-biassweep-211444/summary.json",
+    "source_kind": "json",
+    "bias": 0.75,
+    "n_prompts": 40,
+    "seeds": [
+     1
+    ],
+    "n": 40,
+    "cer_mean": 0.417797,
+    "cer_median": 0.422619,
+    "clean_stop": 0.825,
+    "loop": 0.15,
+    "train_nll_tsv": null,
+    "val_nll_tsv": null,
+    "text_gap_tsv": null
+   },
+   {
+    "label": "tf-w2k-i_cont_fp32",
+    "source": "PRIV:diagnostics/eval-w2k-i_cont_fp32-224956/summary.json",
+    "source_kind": "json",
+    "bias": 0.75,
+    "n_prompts": 80,
+    "seeds": [
+     1
+    ],
+    "n": 80,
+    "cer_mean": 0.491547,
+    "cer_median": 0.4375,
+    "clean_stop": 0.625,
+    "loop": 0.3875,
+    "train_nll_tsv": "-1.557",
+    "val_nll_tsv": "-1.504",
+    "text_gap_tsv": "0.256 (1081 val)"
+   },
+   {
+    "label": "tf-w2k-j_cont_amp",
+    "source": "PRIV:diagnostics/eval-w2k-j_cont_amp-224953/summary.json",
+    "source_kind": "json",
+    "bias": 0.5,
+    "n_prompts": 80,
+    "seeds": [
+     1
+    ],
+    "n": 80,
+    "cer_mean": 0.412969,
+    "cer_median": 0.351471,
+    "clean_stop": 0.7375,
+    "loop": 0.2625,
+    "train_nll_tsv": "-1.610",
+    "val_nll_tsv": "-1.551",
+    "text_gap_tsv": "0.273 (1081 val)"
+   },
+   {
+    "label": "tf-w2k-k_cont_amp_hinge2",
+    "source": "PRIV:diagnostics/eval-w2k-k_cont_amp_hinge2-224954/summary.json",
+    "source_kind": "json",
+    "bias": 0.25,
+    "n_prompts": 80,
+    "seeds": [
+     1
+    ],
+    "n": 80,
+    "cer_mean": 0.487288,
+    "cer_median": 0.462477,
+    "clean_stop": 0.775,
+    "loop": 0.2875,
+    "train_nll_tsv": "-1.552",
+    "val_nll_tsv": "-1.501",
+    "text_gap_tsv": "1.345 (1081 val)"
+   },
+   {
+    "label": "tf-w2k-l_cont_amp_b32",
+    "source": "PRIV:diagnostics/eval-w2k-l_cont_amp_b32-224955/summary.json",
+    "source_kind": "json",
+    "bias": 0.25,
+    "n_prompts": 80,
+    "seeds": [
+     1
+    ],
+    "n": 80,
+    "cer_mean": 0.384957,
+    "cer_median": 0.350446,
+    "clean_stop": 0.8625,
+    "loop": 0.15,
+    "train_nll_tsv": "-1.572",
+    "val_nll_tsv": "-1.524",
+    "text_gap_tsv": "0.245 (1081 val)"
+   },
+   {
+    "label": "tf-w2m-m_e_cont",
+    "source": "PRIV:diagnostics/eval-w2m-m_e_cont-221715/summary.json",
+    "source_kind": "json",
+    "bias": 0.5,
+    "n_prompts": 80,
+    "seeds": [
+     1
+    ],
+    "n": 80,
+    "cer_mean": 0.371362,
+    "cer_median": 0.298148,
+    "clean_stop": 0.8375,
+    "loop": 0.1625,
+    "train_nll_tsv": "-1.585",
+    "val_nll_tsv": "-1.480",
+    "text_gap_tsv": "0.272 (1081 val)"
+   },
+   {
+    "label": "tf-w2m-n_h_cont",
+    "source": "PRIV:diagnostics/eval-w2m-n_h_cont-221714/summary.json",
+    "source_kind": "json",
+    "bias": 0.75,
+    "n_prompts": 80,
+    "seeds": [
+     1
+    ],
+    "n": 80,
+    "cer_mean": 0.271546,
+    "cer_median": 0.24026,
+    "clean_stop": 0.9375,
+    "loop": 0.0625,
+    "train_nll_tsv": "-1.590",
+    "val_nll_tsv": "-1.484",
+    "text_gap_tsv": "0.879 (1081 val)"
+   }
+  ],
+  "wave_panel_note": {
+   "wave2_prompts_equal_final80_panel": true,
+   "detail": "wave-1 evals used 40 prompts and 1 seed; wave-2 evals used the 80-prompt final panel (seed 41 prompt draw) and 1 seed (seed 1). Selection of bias and arm was made on this panel, so these are not held-out selections.",
+   "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/final_panel_line_ids.json"
+  },
+  "wave_a_dev": {
+   "source": "PRIV:runs/tf-waveA-20261205T010907Z/dev-comparison-full.json",
+   "source_kind": "json",
+   "protocol": "80 dev prompts (prompt seed 7, disjoint from final80), seeds 101,202 = 160 samples; Mac CPU TrOCR; bias grid 0.25,0.5,0.75,1.0",
+   "rows": [
+    {
+     "label": "n_h_cont",
+     "n": 160,
+     "best_bias": 0.5,
+     "cer_mean": 0.317496,
+     "cer_median": 0.282857,
+     "clean_stop": 0.90625,
+     "loop": 0.1,
+     "bias_sweep": [
+      {
+       "bias": 0.25,
+       "cer_mean": 0.34541,
+       "cer_median": 0.323452
+      },
+      {
+       "bias": 0.5,
+       "cer_mean": 0.317496,
+       "cer_median": 0.282857
+      },
+      {
+       "bias": 0.75,
+       "cer_mean": 0.333528,
+       "cer_median": 0.270979
+      },
+      {
+       "bias": 1.0,
+       "cer_mean": 0.350943,
+       "cer_median": 0.282857
+      }
+     ]
+    },
+    {
+     "label": "A1",
+     "n": 160,
+     "best_bias": 0.75,
+     "cer_mean": 0.229445,
+     "cer_median": 0.193548,
+     "clean_stop": 0.925,
+     "loop": 0.075,
+     "bias_sweep": [
+      {
+       "bias": 0.25,
+       "cer_mean": 0.22979,
+       "cer_median": 0.2
+      },
+      {
+       "bias": 0.5,
+       "cer_mean": 0.230194,
+       "cer_median": 0.194783
+      },
+      {
+       "bias": 0.75,
+       "cer_mean": 0.229445,
+       "cer_median": 0.193548
+      },
+      {
+       "bias": 1.0,
+       "cer_mean": 0.252062,
+       "cer_median": 0.195745
+      }
+     ]
+    },
+    {
+     "label": "A2",
+     "n": 160,
+     "best_bias": 0.5,
+     "cer_mean": 0.213308,
+     "cer_median": 0.168699,
+     "clean_stop": 0.95625,
+     "loop": 0.06875,
+     "bias_sweep": [
+      {
+       "bias": 0.25,
+       "cer_mean": 0.248653,
+       "cer_median": 0.211324
+      },
+      {
+       "bias": 0.5,
+       "cer_mean": 0.213308,
+       "cer_median": 0.168699
+      },
+      {
+       "bias": 0.75,
+       "cer_mean": 0.223497,
+       "cer_median": 0.16129
+      },
+      {
+       "bias": 1.0,
+       "cer_mean": 0.221084,
+       "cer_median": 0.142857
+      }
+     ]
+    },
+    {
+     "label": "A3",
+     "n": 160,
+     "best_bias": 0.5,
+     "cer_mean": 0.19316,
+     "cer_median": 0.160645,
+     "clean_stop": 0.95,
+     "loop": 0.06875,
+     "bias_sweep": [
+      {
+       "bias": 0.25,
+       "cer_mean": 0.24985,
+       "cer_median": 0.2
+      },
+      {
+       "bias": 0.5,
+       "cer_mean": 0.19316,
+       "cer_median": 0.160645
+      },
+      {
+       "bias": 0.75,
+       "cer_mean": 0.211412,
+       "cer_median": 0.16
+      },
+      {
+       "bias": 1.0,
+       "cer_mean": 0.233484,
+       "cer_median": 0.179549
+      }
+     ]
+    },
+    {
+     "label": "A4",
+     "n": 160,
+     "best_bias": 0.5,
+     "cer_mean": 0.175196,
+     "cer_median": 0.149832,
+     "clean_stop": 0.975,
+     "loop": 0.05625,
+     "bias_sweep": [
+      {
+       "bias": 0.25,
+       "cer_mean": 0.192471,
+       "cer_median": 0.152681
+      },
+      {
+       "bias": 0.5,
+       "cer_mean": 0.175196,
+       "cer_median": 0.149832
+      },
+      {
+       "bias": 0.75,
+       "cer_mean": 0.213655,
+       "cer_median": 0.166359
+      },
+      {
+       "bias": 1.0,
+       "cer_mean": 0.220195,
+       "cer_median": 0.152681
+      }
+     ]
+    }
+   ],
+   "config_note": "arm hyperparameters (resume from n_h_cont step 22895): A1 hinge 3 m0.2 lr4e-4 b16; A2 hinge 5; A3 margin 0.4; A4 batch 32 lr8e-4 (source: PRIV:experiments.tsv)"
+  },
+  "stretch_b_dev": {
+   "protocol": "80 dev prompts (seed 7) x seeds 101,202 = 160 samples per row; Kaggle CPU x86 TrOCR (rev eaacaf45); two Kaggle accounts ran disjoint arms, A4 on both. All arms resume A4 (step 37303). Arm settings per experiments.tsv: B1 lr8e-4 hinge3 m0.2 b32; B2 lr4e-4 hinge3 m0.2 b32; B3 lr8e-4 hinge5; B4 lr8e-4 margin0.4.",
+   "rows": [
+    {
+     "arm": "A4",
+     "bias": 0.5,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/A4-dev80-b0.5/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.175932,
+     "cer_median": 0.144958,
+     "clean_stop": 0.975,
+     "loop": 0.05
+    },
+    {
+     "arm": "B1_b32_cont",
+     "bias": 0.25,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/B1_b32_cont-dev80-b0.25/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.205274,
+     "cer_median": 0.179487,
+     "clean_stop": 0.975,
+     "loop": 0.04375
+    },
+    {
+     "arm": "B1_b32_cont",
+     "bias": 0.5,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/B1_b32_cont-dev80-b0.5/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.185806,
+     "cer_median": 0.137626,
+     "clean_stop": 0.96875,
+     "loop": 0.0375
+    },
+    {
+     "arm": "B1_b32_cont",
+     "bias": 0.75,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/B1_b32_cont-dev80-b0.75/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.189609,
+     "cer_median": 0.1225,
+     "clean_stop": 0.9375,
+     "loop": 0.06875
+    },
+    {
+     "arm": "B1_b32_cont",
+     "bias": 1.0,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/B1_b32_cont-dev80-b1.0/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.193088,
+     "cer_median": 0.135632,
+     "clean_stop": 0.88125,
+     "loop": 0.11875
+    },
+    {
+     "arm": "B2_b32_lr4",
+     "bias": 0.25,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/B2_b32_lr4-dev80-b0.25/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.172417,
+     "cer_median": 0.140873,
+     "clean_stop": 0.975,
+     "loop": 0.03125
+    },
+    {
+     "arm": "B2_b32_lr4",
+     "bias": 0.5,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/B2_b32_lr4-dev80-b0.5/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.176264,
+     "cer_median": 0.125,
+     "clean_stop": 0.9125,
+     "loop": 0.1
+    },
+    {
+     "arm": "B2_b32_lr4",
+     "bias": 0.75,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/B2_b32_lr4-dev80-b0.75/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.162124,
+     "cer_median": 0.119048,
+     "clean_stop": 0.96875,
+     "loop": 0.06875
+    },
+    {
+     "arm": "B2_b32_lr4",
+     "bias": 1.0,
+     "host_dir": "dev-k-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-k-collected/output/evals/B2_b32_lr4-dev80-b1.0/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.19775,
+     "cer_median": 0.112698,
+     "clean_stop": 0.9,
+     "loop": 0.1125
+    },
+    {
+     "arm": "A4",
+     "bias": 0.5,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/A4-dev80-b0.5/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.175932,
+     "cer_median": 0.144958,
+     "clean_stop": 0.975,
+     "loop": 0.05
+    },
+    {
+     "arm": "B3_b32_h5",
+     "bias": 0.25,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/B3_b32_h5-dev80-b0.25/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.211784,
+     "cer_median": 0.171921,
+     "clean_stop": 0.95,
+     "loop": 0.04375
+    },
+    {
+     "arm": "B3_b32_h5",
+     "bias": 0.5,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/B3_b32_h5-dev80-b0.5/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.205721,
+     "cer_median": 0.166667,
+     "clean_stop": 0.94375,
+     "loop": 0.075
+    },
+    {
+     "arm": "B3_b32_h5",
+     "bias": 0.75,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/B3_b32_h5-dev80-b0.75/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.175898,
+     "cer_median": 0.15,
+     "clean_stop": 0.93125,
+     "loop": 0.08125
+    },
+    {
+     "arm": "B3_b32_h5",
+     "bias": 1.0,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/B3_b32_h5-dev80-b1.0/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.226423,
+     "cer_median": 0.16,
+     "clean_stop": 0.875,
+     "loop": 0.14375
+    },
+    {
+     "arm": "B4_b32_m04",
+     "bias": 0.25,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/B4_b32_m04-dev80-b0.25/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.222391,
+     "cer_median": 0.180653,
+     "clean_stop": 0.95,
+     "loop": 0.04375
+    },
+    {
+     "arm": "B4_b32_m04",
+     "bias": 0.5,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/B4_b32_m04-dev80-b0.5/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.192212,
+     "cer_median": 0.15587,
+     "clean_stop": 0.91875,
+     "loop": 0.10625
+    },
+    {
+     "arm": "B4_b32_m04",
+     "bias": 0.75,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/B4_b32_m04-dev80-b0.75/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.183459,
+     "cer_median": 0.137147,
+     "clean_stop": 0.925,
+     "loop": 0.1
+    },
+    {
+     "arm": "B4_b32_m04",
+     "bias": 1.0,
+     "host_dir": "dev-m-collected",
+     "source": "PRIV:runs/tf-stretchB-20261205T040146Z/kaggle-eval/dev-m-collected/output/evals/B4_b32_m04-dev80-b1.0/bias_sweep.json",
+     "source_kind": "json",
+     "n": 160,
+     "cer_mean": 0.202712,
+     "cer_median": 0.153846,
+     "clean_stop": 0.8875,
+     "loop": 0.11875
+    }
+   ]
+  },
+  "sampler_dev_sweep": {
+   "protocol": "B2 checkpoint (b1cdd550), 80 dev prompts (seed 7) x seeds 101,202 = 160 samples, Kaggle CPU TrOCR. Sampler options: repetition guard, up to 2 deterministic retries on rejected samples, prompt-length stop, points-per-char cap 32. Winner frozen in selection.json before final panel run.",
+   "rows": [
+    {
+     "label": "B2 off b0.75",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.75,
+     "sampler_options": "all off",
+     "cer_mean": 0.162124,
+     "cer_median": 0.119048,
+     "clean_stop": 0.96875,
+     "loop": 0.06875,
+     "cap": 0.03125,
+     "retries_mean": 0,
+     "retry_exhaustion": 0.0,
+     "mean_ci95_prompt": [
+      0.134025,
+      0.192131
+     ],
+     "median_ci95_prompt": [
+      0.089572,
+      0.148171
+     ],
+     "mean_ci95_writer": [
+      0.124725,
+      0.199023
+     ],
+     "median_ci95_writer": [
+      0.06734,
+      0.148182
+     ],
+     "bootstrap_replicates": 10000
+    },
+    {
+     "label": "B2 off b0.5",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.5,
+     "sampler_options": "all off",
+     "cer_mean": 0.176264,
+     "cer_median": 0.125,
+     "clean_stop": 0.9125,
+     "loop": 0.1,
+     "cap": 0.0875,
+     "retries_mean": 0,
+     "retry_exhaustion": 0.0,
+     "mean_ci95_prompt": [
+      0.145529,
+      0.208195
+     ],
+     "median_ci95_prompt": [
+      0.086941,
+      0.171429
+     ],
+     "mean_ci95_writer": [
+      0.149724,
+      0.199503
+     ],
+     "median_ci95_writer": [
+      0.083333,
+      0.160256
+     ],
+     "bootstrap_replicates": 10000
+    },
+    {
+     "label": "B2 retry2 b0.5",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.5,
+     "sampler_options": {
+      "reject_retries": 2,
+      "prompt_stop": false,
+      "points_per_char": 32,
+      "repetition_guard": false
+     },
+     "cer_mean": 0.144019,
+     "cer_median": 0.111111,
+     "clean_stop": 1.0,
+     "loop": 0.0,
+     "cap": 0.0,
+     "retries_mean": 0.11875,
+     "retry_exhaustion": 0.0,
+     "mean_ci95_prompt": [
+      0.117758,
+      0.171371
+     ],
+     "median_ci95_prompt": [
+      0.074074,
+      0.142857
+     ],
+     "mean_ci95_writer": [
+      0.11609,
+      0.169696
+     ],
+     "median_ci95_writer": [
+      0.074074,
+      0.140394
+     ],
+     "bootstrap_replicates": 10000,
+     "paired_mean_delta_vs_off": -0.032245,
+     "paired_delta_ci95_prompt": [
+      -0.051426,
+      -0.016215
+     ],
+     "paired_delta_ci95_writer": [
+      -0.048356,
+      -0.017724
+     ]
+    },
+    {
+     "label": "B2 prompt_stop b0.5",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.5,
+     "sampler_options": {
+      "reject_retries": 0,
+      "prompt_stop": true,
+      "points_per_char": 32,
+      "repetition_guard": false
+     },
+     "cer_mean": 0.178864,
+     "cer_median": 0.125,
+     "clean_stop": 0.85625,
+     "loop": 0.09375,
+     "cap": 0.14375,
+     "retries_mean": 0,
+     "retry_exhaustion": 0.15625,
+     "mean_ci95_prompt": [
+      0.146853,
+      0.212312
+     ],
+     "median_ci95_prompt": [
+      0.088312,
+      0.166667
+     ],
+     "mean_ci95_writer": [
+      0.15097,
+      0.203731
+     ],
+     "median_ci95_writer": [
+      0.088312,
+      0.160256
+     ],
+     "bootstrap_replicates": 10000,
+     "paired_mean_delta_vs_off": 0.002599,
+     "paired_delta_ci95_prompt": [
+      -0.004576,
+      0.009563
+     ],
+     "paired_delta_ci95_writer": [
+      -0.004951,
+      0.010073
+     ]
+    },
+    {
+     "label": "B2 retry2+guard b0.5",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.5,
+     "sampler_options": {
+      "reject_retries": 2,
+      "prompt_stop": false,
+      "points_per_char": 32,
+      "repetition_guard": true
+     },
+     "cer_mean": 0.144774,
+     "cer_median": 0.103571,
+     "clean_stop": 0.99375,
+     "loop": 0.00625,
+     "cap": 0.0,
+     "retries_mean": 0.18125,
+     "retry_exhaustion": 0.00625,
+     "mean_ci95_prompt": [
+      0.118173,
+      0.172865
+     ],
+     "median_ci95_prompt": [
+      0.0723,
+      0.142857
+     ],
+     "mean_ci95_writer": [
+      0.116491,
+      0.170633
+     ],
+     "median_ci95_writer": [
+      0.064583,
+      0.140394
+     ],
+     "bootstrap_replicates": 10000,
+     "paired_mean_delta_vs_off": -0.031491,
+     "paired_delta_ci95_prompt": [
+      -0.053021,
+      -0.010555
+     ],
+     "paired_delta_ci95_writer": [
+      -0.049326,
+      -0.015171
+     ]
+    },
+    {
+     "label": "B2 retry2+prompt_stop+guard b0.5",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.5,
+     "sampler_options": {
+      "reject_retries": 2,
+      "prompt_stop": true,
+      "points_per_char": 32,
+      "repetition_guard": true
+     },
+     "cer_mean": 0.143521,
+     "cer_median": 0.103571,
+     "clean_stop": 0.9875,
+     "loop": 0.0125,
+     "cap": 0.0,
+     "retries_mean": 0.2375,
+     "retry_exhaustion": 0.0125,
+     "mean_ci95_prompt": [
+      0.115917,
+      0.172781
+     ],
+     "median_ci95_prompt": [
+      0.071429,
+      0.142857
+     ],
+     "mean_ci95_writer": [
+      0.116382,
+      0.168561
+     ],
+     "median_ci95_writer": [
+      0.064583,
+      0.137931
+     ],
+     "bootstrap_replicates": 10000,
+     "paired_mean_delta_vs_off": -0.032743,
+     "paired_delta_ci95_prompt": [
+      -0.057421,
+      -0.008878
+     ],
+     "paired_delta_ci95_writer": [
+      -0.05583,
+      -0.010468
+     ]
+    },
+    {
+     "label": "B2 retry2 b0.75",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.75,
+     "sampler_options": {
+      "reject_retries": 2,
+      "prompt_stop": false,
+      "points_per_char": 32,
+      "repetition_guard": false
+     },
+     "cer_mean": 0.137157,
+     "cer_median": 0.111111,
+     "clean_stop": 1.0,
+     "loop": 0.0,
+     "cap": 0.0,
+     "retries_mean": 0.075,
+     "retry_exhaustion": 0.0,
+     "mean_ci95_prompt": [
+      0.115137,
+      0.160038
+     ],
+     "median_ci95_prompt": [
+      0.074074,
+      0.135749
+     ],
+     "mean_ci95_writer": [
+      0.111023,
+      0.161039
+     ],
+     "median_ci95_writer": [
+      0.0625,
+      0.136364
+     ],
+     "bootstrap_replicates": 10000,
+     "paired_mean_delta_vs_off": -0.024968,
+     "paired_delta_ci95_prompt": [
+      -0.046599,
+      -0.007219
+     ],
+     "paired_delta_ci95_writer": [
+      -0.055161,
+      5.7e-05
+     ]
+    },
+    {
+     "label": "B2 prompt_stop b0.75",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.75,
+     "sampler_options": {
+      "reject_retries": 0,
+      "prompt_stop": true,
+      "points_per_char": 32,
+      "repetition_guard": false
+     },
+     "cer_mean": 0.163039,
+     "cer_median": 0.119048,
+     "clean_stop": 0.8875,
+     "loop": 0.0625,
+     "cap": 0.1125,
+     "retries_mean": 0,
+     "retry_exhaustion": 0.125,
+     "mean_ci95_prompt": [
+      0.133891,
+      0.194249
+     ],
+     "median_ci95_prompt": [
+      0.090993,
+      0.153125
+     ],
+     "mean_ci95_writer": [
+      0.124341,
+      0.203587
+     ],
+     "median_ci95_writer": [
+      0.071429,
+      0.15625
+     ],
+     "bootstrap_replicates": 10000,
+     "paired_mean_delta_vs_off": 0.000915,
+     "paired_delta_ci95_prompt": [
+      -0.008023,
+      0.009387
+     ],
+     "paired_delta_ci95_writer": [
+      -0.008169,
+      0.010628
+     ]
+    },
+    {
+     "label": "B2 retry2+guard b0.75",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.75,
+     "sampler_options": {
+      "reject_retries": 2,
+      "prompt_stop": false,
+      "points_per_char": 32,
+      "repetition_guard": true
+     },
+     "cer_mean": 0.130519,
+     "cer_median": 0.106763,
+     "clean_stop": 1.0,
+     "loop": 0.0,
+     "cap": 0.0,
+     "retries_mean": 0.125,
+     "retry_exhaustion": 0.0,
+     "mean_ci95_prompt": [
+      0.108941,
+      0.153255
+     ],
+     "median_ci95_prompt": [
+      0.068263,
+      0.129032
+     ],
+     "mean_ci95_writer": [
+      0.106291,
+      0.152318
+     ],
+     "median_ci95_writer": [
+      0.060606,
+      0.129032
+     ],
+     "bootstrap_replicates": 10000,
+     "paired_mean_delta_vs_off": -0.031605,
+     "paired_delta_ci95_prompt": [
+      -0.053395,
+      -0.012751
+     ],
+     "paired_delta_ci95_writer": [
+      -0.063447,
+      -0.00611
+     ]
+    },
+    {
+     "label": "B2 retry2+prompt_stop+guard b0.75",
+     "source": "SAMPLER:runs/tf-sampler-20261206/dev-stats.json",
+     "source_kind": "json",
+     "n": 160,
+     "n_prompts": 80,
+     "n_writers": 19,
+     "seeds": [
+      101,
+      202
+     ],
+     "bias": 0.75,
+     "sampler_options": {
+      "reject_retries": 2,
+      "prompt_stop": true,
+      "points_per_char": 32,
+      "repetition_guard": true
+     },
+     "cer_mean": 0.130334,
+     "cer_median": 0.107625,
+     "clean_stop": 0.9875,
+     "loop": 0.0,
+     "cap": 0.0125,
+     "retries_mean": 0.16875,
+     "retry_exhaustion": 0.0125,
+     "mean_ci95_prompt": [
+      0.109218,
+      0.15224
+     ],
+     "median_ci95_prompt": [
+      0.074074,
+      0.129032
+     ],
+     "mean_ci95_writer": [
+      0.105368,
+      0.151876
+     ],
+     "median_ci95_writer": [
+      0.0625,
+      0.129032
+     ],
+     "bootstrap_replicates": 10000,
+     "paired_mean_delta_vs_off": -0.03179,
+     "paired_delta_ci95_prompt": [
+      -0.055278,
+      -0.01037
+     ],
+     "paired_delta_ci95_writer": [
+      -0.066861,
+      -0.003414
+     ]
+    }
+   ],
+   "selection": {
+    "source": "SAMPLER:runs/tf-sampler-20261206/selection.json",
+    "source_kind": "json",
+    "winner_options": {
+     "reject_retries": 2,
+     "prompt_stop": false,
+     "points_per_char": 32,
+     "repetition_guard": true
+    },
+    "winner_bias": 0.75,
+    "winner_cer_mean": 0.130519,
+    "final_variant_not_yet_run_at_freeze": true
+   }
+  },
+  "final80": {
+   "protocol": "80 final prompts (prompt seed 41), 20 held-out writers; B2 checkpoint; Kaggle CPU TrOCR. s2 = seeds 101,202; s4 = seeds 101-404. Bias fixed to the dev winner (0.75).",
+   "b2_off_s2": {
+    "label": "B2 final80 sampler off, s2 (key B2-off-final80)",
+    "source": "SAMPLER:runs/tf-sampler-20261206/final-stats.json",
+    "source_kind": "json",
+    "n": 160,
+    "n_prompts": 80,
+    "n_writers": 20,
+    "seeds": [
+     101,
+     202
+    ],
+    "bias": 0.75,
+    "sampler_options": "all off",
+    "cer_mean": 0.192808,
+    "cer_median": 0.137931,
+    "clean_stop": 0.925,
+    "loop": 0.1,
+    "cap": 0.075,
+    "retries_mean": 0,
+    "retry_exhaustion": 0.0,
+    "mean_ci95_prompt": [
+     0.159977,
+     0.228311
+    ],
+    "median_ci95_prompt": [
+     0.097179,
+     0.170732
+    ],
+    "mean_ci95_writer": [
+     0.160302,
+     0.231706
+    ],
+    "median_ci95_writer": [
+     0.097179,
+     0.170732
+    ],
+    "bootstrap_replicates": 10000,
+    "paired_mean_delta_vs_off": 0.0,
+    "paired_delta_ci95_prompt": [
+     0.0,
+     0.0
+    ],
+    "paired_delta_ci95_writer": [
+     0.0,
+     0.0
+    ]
+   },
+   "b2_sampler_s2": {
+    "label": "B2 + guard+retry2 final80, s2 (key B2-selected-final80)",
+    "source": "SAMPLER:runs/tf-sampler-20261206/final-stats.json",
+    "source_kind": "json",
+    "n": 160,
+    "n_prompts": 80,
+    "n_writers": 20,
+    "seeds": [
+     101,
+     202
+    ],
+    "bias": 0.75,
+    "sampler_options": {
+     "reject_retries": 2,
+     "prompt_stop": false,
+     "points_per_char": 32,
+     "repetition_guard": true
+    },
+    "cer_mean": 0.1613,
+    "cer_median": 0.111111,
+    "clean_stop": 0.9875,
+    "loop": 0.0125,
+    "cap": 0.0,
+    "retries_mean": 0.175,
+    "retry_exhaustion": 0.0125,
+    "mean_ci95_prompt": [
+     0.131344,
+     0.193275
+    ],
+    "median_ci95_prompt": [
+     0.076923,
+     0.147059
+    ],
+    "mean_ci95_writer": [
+     0.128016,
+     0.200776
+    ],
+    "median_ci95_writer": [
+     0.072944,
+     0.148148
+    ],
+    "bootstrap_replicates": 10000,
+    "paired_mean_delta_vs_off": -0.031508,
+    "paired_delta_ci95_prompt": [
+     -0.052819,
+     -0.013302
+    ],
+    "paired_delta_ci95_writer": [
+     -0.049273,
+     -0.01449
+    ]
+   },
+   "a4_off_s2": {
+    "label": "A4 final80 sampler off, s2, bias 0.5",
+    "source": "SAMPLER:runs/tf-sampler-20261206/final-stats.json",
+    "source_kind": "json",
+    "n": 160,
+    "n_prompts": 80,
+    "n_writers": 20,
+    "seeds": [
+     101,
+     202
+    ],
+    "bias": 0.5,
+    "sampler_options": "all off",
+    "cer_mean": 0.223203,
+    "cer_median": 0.177521,
+    "clean_stop": 0.975,
+    "loop": 0.075,
+    "cap": 0.025,
+    "retries_mean": 0,
+    "retry_exhaustion": 0.0,
+    "mean_ci95_prompt": [
+     0.191471,
+     0.255724
+    ],
+    "median_ci95_prompt": [
+     0.146341,
+     0.220648
+    ],
+    "mean_ci95_writer": [
+     0.185311,
+     0.264915
+    ],
+    "median_ci95_writer": [
+     0.144958,
+     0.242647
+    ],
+    "bootstrap_replicates": 10000,
+    "paired_mean_delta_vs_off": 0.030394,
+    "paired_delta_ci95_prompt": [
+     -0.004055,
+     0.06551
+    ],
+    "paired_delta_ci95_writer": [
+     0.002987,
+     0.058485
+    ]
+   },
+   "b2_off_s4": {
+    "label": "B2 final80 sampler off, s4",
+    "source": "SAMPLER:runs/tf-sampler-20261206/confirm-final80-s4-off-stats.json",
+    "source_kind": "json",
+    "n": 320,
+    "n_prompts": 80,
+    "n_writers": 20,
+    "seeds": [
+     101,
+     202,
+     303,
+     404
+    ],
+    "bias": 0.75,
+    "sampler_options": "all off",
+    "cer_mean": 0.211026,
+    "cer_median": 0.137931,
+    "clean_stop": 0.89375,
+    "loop": 0.13125,
+    "cap": 0.10625,
+    "retries_mean": 0,
+    "retry_exhaustion": 0.0,
+    "mean_ci95_prompt": [
+     0.180588,
+     0.243321
+    ],
+    "median_ci95_prompt": [
+     0.105263,
+     0.168699
+    ],
+    "mean_ci95_writer": [
+     0.176969,
+     0.248545
+    ],
+    "median_ci95_writer": [
+     0.105263,
+     0.175192
+    ],
+    "bootstrap_replicates": 10000
+   },
+   "b2_sampler_s4": {
+    "label": "B2 + guard+retry2 final80, s4 (final)",
+    "source": "SAMPLER:runs/tf-sampler-20261206/confirm-final80-s4-stats.json",
+    "source_kind": "json",
+    "n": 320,
+    "n_prompts": 80,
+    "n_writers": 20,
+    "seeds": [
+     101,
+     202,
+     303,
+     404
+    ],
+    "bias": 0.75,
+    "sampler_options": {
+     "reject_retries": 2,
+     "prompt_stop": false,
+     "points_per_char": 32,
+     "repetition_guard": true
+    },
+    "cer_mean": 0.158583,
+    "cer_median": 0.111111,
+    "clean_stop": 0.990625,
+    "loop": 0.009375,
+    "cap": 0.0,
+    "retries_mean": 0.2125,
+    "retry_exhaustion": 0.009375,
+    "mean_ci95_prompt": [
+     0.133719,
+     0.184668
+    ],
+    "median_ci95_prompt": [
+     0.083333,
+     0.144599
+    ],
+    "mean_ci95_writer": [
+     0.128068,
+     0.193911
+    ],
+    "median_ci95_writer": [
+     0.083333,
+     0.147059
+    ],
+    "bootstrap_replicates": 10000,
+    "paired_mean_delta_vs_off": -0.052444,
+    "paired_delta_ci95_prompt": [
+     -0.069087,
+     -0.036972
+    ],
+    "paired_delta_ci95_writer": [
+     -0.067383,
+     -0.037217
+    ]
+   }
+  },
+  "fresh80": {
+   "protocol": "80 fresh prompts (prompt seed 73) disjoint from dev80 and final80; seeds 101,202 = 160 samples; confirmation run after the sampler was frozen.",
+   "b2_off_s2": {
+    "label": "B2 fresh80 sampler off, s2",
+    "source": "SAMPLER:runs/tf-sampler-20261206/confirm-fresh80-s2-off-stats.json",
+    "source_kind": "json",
+    "n": 160,
+    "n_prompts": 80,
+    "n_writers": 20,
+    "seeds": [
+     101,
+     202
+    ],
+    "bias": 0.75,
+    "sampler_options": "all off",
+    "cer_mean": 0.163695,
+    "cer_median": 0.117647,
+    "clean_stop": 0.9375,
+    "loop": 0.0875,
+    "cap": 0.0625,
+    "retries_mean": 0,
+    "retry_exhaustion": 0.0,
+    "mean_ci95_prompt": [
+     0.134223,
+     0.194259
+    ],
+    "median_ci95_prompt": [
+     0.089572,
+     0.142857
+    ],
+    "mean_ci95_writer": [
+     0.133437,
+     0.192008
+    ],
+    "median_ci95_writer": [
+     0.090909,
+     0.142857
+    ],
+    "bootstrap_replicates": 10000
+   },
+   "b2_sampler_s2": {
+    "label": "B2 + guard+retry2 fresh80, s2",
+    "source": "SAMPLER:runs/tf-sampler-20261206/confirm-fresh80-s2-stats.json",
+    "source_kind": "json",
+    "n": 160,
+    "n_prompts": 80,
+    "n_writers": 20,
+    "seeds": [
+     101,
+     202
+    ],
+    "bias": 0.75,
+    "sampler_options": {
+     "reject_retries": 2,
+     "prompt_stop": false,
+     "points_per_char": 32,
+     "repetition_guard": true
+    },
+    "cer_mean": 0.136273,
+    "cer_median": 0.111111,
+    "clean_stop": 0.99375,
+    "loop": 0.00625,
+    "cap": 0.0,
+    "retries_mean": 0.16875,
+    "retry_exhaustion": 0.00625,
+    "mean_ci95_prompt": [
+     0.112239,
+     0.161386
+    ],
+    "median_ci95_prompt": [
+     0.077935,
+     0.134183
+    ],
+    "mean_ci95_writer": [
+     0.113336,
+     0.160384
+    ],
+    "median_ci95_writer": [
+     0.076923,
+     0.133333
+    ],
+    "bootstrap_replicates": 10000,
+    "paired_mean_delta_vs_off": -0.027423,
+    "paired_delta_ci95_prompt": [
+     -0.051482,
+     -0.006424
+    ],
+    "paired_delta_ci95_writer": [
+     -0.049959,
+     -0.004605
+    ]
+   }
+  },
+  "prose_check": {
+   "tsv_b2_final80_off_ci95_text": "0.159-0.227",
+   "json_b2_final80_off_ci95_prompt": [
+    0.159977,
+    0.228311
+   ],
+   "source": "PRIV:experiments.tsv (row tf-stretchB-B2-final80-s2-b075-kaggle-CER, notes column) vs SAMPLER:runs/tf-sampler-20261206/final-stats.json",
+   "source_kind": "tsv-vs-json"
+  }
+ },
+ "diffusion": {
+  "four_line_gate": {
+   "source": "DIFFUSION_AUDIT:four/audit/diagnostics.json",
+   "source_kind": "json",
+   "experiment_id": "iam-diffusion-four-line-20261128185354",
+   "config_source": "DIFFUSION_AUDIT:four/audit/config.json",
+   "config": {
+    "d_model": 96,
+    "num_dit_layers": 3,
+    "nhead": 4,
+    "latent_dim": 128,
+    "downsample_factor": 4,
+    "diffusion_timesteps": 1000,
+    "learning_rate": 0.0002,
+    "batch_size": 4,
+    "prediction": "x0",
+    "optimizer_steps": 2400,
+    "sampling_steps": 64,
+    "num_local_style_tokens": 4,
+    "cfg_drop_rate": 0.1,
+    "cfg_scale": 1.0,
+    "grad_clip": 1.0,
+    "latent_scale_factor": 5.7861,
+    "seed": 17,
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4"
+   },
+   "n_training_lines": 4,
+   "frozen_scale": 5.7861,
+   "oracle_checks_total": 12,
+   "oracle_checks_passed": 12,
+   "original_ddpm_oracle": "passed",
+   "recovery_latent_mse": [
+    {
+     "sample": 0,
+     "timestep": 100,
+     "latent_mse": 0.0005896320217289031
+    },
+    {
+     "sample": 0,
+     "timestep": 500,
+     "latent_mse": 0.000601999752689153
+    },
+    {
+     "sample": 0,
+     "timestep": 999,
+     "latent_mse": 0.0006076532881706953
+    },
+    {
+     "sample": 1,
+     "timestep": 100,
+     "latent_mse": 0.00038045583642087877
+    },
+    {
+     "sample": 1,
+     "timestep": 500,
+     "latent_mse": 0.0003830517234746367
+    },
+    {
+     "sample": 1,
+     "timestep": 999,
+     "latent_mse": 0.0003859704884234816
+    },
+    {
+     "sample": 2,
+     "timestep": 100,
+     "latent_mse": 0.00024447846226394176
+    },
+    {
+     "sample": 2,
+     "timestep": 500,
+     "latent_mse": 0.0002457273949403316
+    },
+    {
+     "sample": 2,
+     "timestep": 999,
+     "latent_mse": 0.00024712912272661924
+    },
+    {
+     "sample": 3,
+     "timestep": 100,
+     "latent_mse": 0.0004389455425553024
+    },
+    {
+     "sample": 3,
+     "timestep": 500,
+     "latent_mse": 0.0004490245773922652
+    },
+    {
+     "sample": 3,
+     "timestep": 999,
+     "latent_mse": 0.00045375432819128036
+    }
+   ],
+   "recovery_latent_mse_min": 0.00024447846226394176,
+   "recovery_latent_mse_max": 0.0006076532881706953,
+   "status": "complete",
+   "scope": "four training lines, oracle target length",
+   "optimizer_lr_in_code": {
+    "value": 0.0005,
+    "optimizer": "AdamW",
+    "source": "REPO:scripts/diffusion_audit.py (torch.optim.AdamW(..., lr=0.0005))",
+    "source_kind": "source-code",
+    "note": "config.json learning_rate=0.0002 is the inherited notebook default and is not what the gate trained with"
+   }
+  },
+  "holdout": {
+   "source": "DIFFUSION_AUDIT:hold/audit/config.json",
+   "source_kind": "json",
+   "status_source": "DIFFUSION_AUDIT:hold/audit/status.json",
+   "experiment_id": "iam-diffusion-holdout-20261129035018",
+   "steps": 18150,
+   "state": "complete",
+   "config": {
+    "epochs": 15,
+    "batch_size": 8,
+    "lr": 0.0003,
+    "width": 96,
+    "optimizer": "AdamW",
+    "num_train": 9673,
+    "num_val": 1072,
+    "split": "writer-disjoint",
+    "precision": "fp32",
+    "seed": 17,
+    "train_budget_seconds": 3000,
+    "device_name": "Tesla T4"
+   },
+   "n_train_writers": 177,
+   "n_val_writers": 20,
+   "panel_size": 18,
+   "quality_field": "requires inspection of held-out renders",
+   "model": "baselines.AttentionModel(diffusion=True), a different simpler denoiser than the notebook LatentDiT"
+  }
+ },
+ "notebook": {
+  "latent_scale": [
+   {
+    "cell": "07",
+    "source": "NB:cells/07/outputs.json",
+    "source_kind": "json",
+    "stage": "first InkVAE",
+    "empirical_latent_std": 0.1715,
+    "scale_factor": 5.8312
+   },
+   {
+    "cell": "10",
+    "source": "NB:cells/10/outputs.json",
+    "source_kind": "json",
+    "stage": "retrained InkVAE",
+    "empirical_latent_std": 0.1728,
+    "scale_factor": 5.7861
+   }
+  ],
+  "dit_runs": [
+   {
+    "cell": "08",
+    "source": "NB:cells/08/source.py",
+    "source_kind": "source-code-config",
+    "description": "DiT d256 L6, scale 5.8312",
+    "config": {
+     "learning_rate": 0.0002,
+     "epochs": 200,
+     "batch_size": 16,
+     "d_model": 256,
+     "latent_dim": 128,
+     "downsample_factor": 4,
+     "diffusion_timesteps": 1000,
+     "nhead": 8,
+     "num_dit_layers": 6,
+     "num_gaussians": 20,
+     "grad_clip": 1.0,
+     "sigma_min": 0.001,
+     "rho_max": 0.995,
+     "latent_scale_factor": 5.8312
+    }
+   },
+   {
+    "cell": "09",
+    "source": "NB:cells/09/source.py",
+    "source_kind": "source-code-config",
+    "description": "DiT d256 L6 no-variance variant, scale 5.8312",
+    "config": {
+     "learning_rate": 0.0002,
+     "epochs": 200,
+     "batch_size": 16,
+     "d_model": 256,
+     "latent_dim": 128,
+     "downsample_factor": 4,
+     "diffusion_timesteps": 1000,
+     "nhead": 8,
+     "num_dit_layers": 6,
+     "num_gaussians": 20,
+     "grad_clip": 1.0,
+     "sigma_min": 0.001,
+     "rho_max": 0.995,
+     "latent_scale_factor": 5.8312
+    }
+   },
+   {
+    "cell": "11",
+    "source": "NB:cells/11/source.py",
+    "source_kind": "source-code-config",
+    "description": "DiT d384 L12 with dual style path, scale 5.7861, no CFG",
+    "config": {
+     "learning_rate": 0.0002,
+     "epochs": 200,
+     "batch_size": 16,
+     "d_model": 384,
+     "latent_dim": 128,
+     "downsample_factor": 4,
+     "diffusion_timesteps": 1000,
+     "nhead": 8,
+     "num_dit_layers": 12,
+     "num_local_style_tokens": 16,
+     "num_gaussians": 20,
+     "grad_clip": 1.0,
+     "sigma_min": 0.001,
+     "rho_max": 0.995,
+     "latent_scale_factor": 5.7861,
+     "mean_dx": 8.1534,
+     "std_dx": 41.9146,
+     "mean_dy": 0.1262,
+     "std_dy": 36.9429
+    }
+   },
+   {
+    "cell": "14",
+    "source": "NB:cells/14/source.py",
+    "source_kind": "source-code-config",
+    "description": "DiT d384 L12 with CFG, scale 5.7861",
+    "config": {
+     "learning_rate": 0.0002,
+     "epochs": 200,
+     "batch_size": 24,
+     "d_model": 384,
+     "latent_dim": 128,
+     "downsample_factor": 4,
+     "diffusion_timesteps": 1000,
+     "nhead": 8,
+     "num_dit_layers": 12,
+     "num_local_style_tokens": 16,
+     "num_gaussians": 20,
+     "grad_clip": 1.0,
+     "cfg_drop_rate": 0.1,
+     "cfg_scale": 3.0,
+     "sigma_min": 0.001,
+     "rho_max": 0.995,
+     "latent_scale_factor": 5.7861,
+     "mean_dx": 8.1534,
+     "std_dx": 41.9146,
+     "mean_dy": 0.1262,
+     "std_dy": 36.9429
+    }
+   },
+   {
+    "cell": "12",
+    "source": "NB:cells/12/source.py",
+    "source_kind": "source-code-config",
+    "description": "DiT d384 L12 with CFG (earlier copy of cell 14)",
+    "config": {
+     "learning_rate": 0.0002,
+     "epochs": 200,
+     "batch_size": 24,
+     "d_model": 384,
+     "latent_dim": 128,
+     "downsample_factor": 4,
+     "diffusion_timesteps": 1000,
+     "nhead": 8,
+     "num_dit_layers": 12,
+     "num_local_style_tokens": 16,
+     "num_gaussians": 20,
+     "grad_clip": 1.0,
+     "cfg_drop_rate": 0.1,
+     "cfg_scale": 3.0,
+     "sigma_min": 0.001,
+     "rho_max": 0.995,
+     "latent_scale_factor": 5.7861,
+     "mean_dx": 8.1534,
+     "std_dx": 41.9146,
+     "mean_dy": 0.1262,
+     "std_dy": 36.9429
+    }
+   }
+  ],
+  "note": "Notebook cells hold training logs only; no held-out evaluation. The DiT configs are read from each cell's CONFIG block, the scale factors from the printed outputs."
+ },
+ "prose_only_numbers": [
+  {
+   "claim": "point-mean loss under centered RMSprop eps=1e-4 took steps of 2-5% of nominal",
+   "source": "DEV:research/autoregressive-handwriting-plan.md",
+   "source_kind": "prose"
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+  "frozen_scale": 5.7861,
+  "panel_inverse_latent_std": 4.3741254806518555,
+  "panel_inverse_std_is_diagnostic_only": true,
+  "oracle": [
+    {
+      "sample": 0,
+      "timestep": 100,
+      "passed": true
+    },
+    {
+      "sample": 0,
+      "timestep": 500,
+      "passed": true
+    },
+    {
+      "sample": 0,
+      "timestep": 999,
+      "passed": true
+    },
+    {
+      "sample": 1,
+      "timestep": 100,
+      "passed": true
+    },
+    {
+      "sample": 1,
+      "timestep": 500,
+      "passed": true
+    },
+    {
+      "sample": 1,
+      "timestep": 999,
+      "passed": true
+    },
+    {
+      "sample": 2,
+      "timestep": 100,
+      "passed": true
+    },
+    {
+      "sample": 2,
+      "timestep": 500,
+      "passed": true
+    },
+    {
+      "sample": 2,
+      "timestep": 999,
+      "passed": true
+    },
+    {
+      "sample": 3,
+      "timestep": 100,
+      "passed": true
+    },
+    {
+      "sample": 3,
+      "timestep": 500,
+      "passed": true
+    },
+    {
+      "sample": 3,
+      "timestep": 999,
+      "passed": true
+    }
+  ],
+  "recovery": [
+    {
+      "sample": 0,
+      "timestep": 100,
+      "latent_mse": 0.0005896320217289031
+    },
+    {
+      "sample": 0,
+      "timestep": 500,
+      "latent_mse": 0.000601999752689153
+    },
+    {
+      "sample": 0,
+      "timestep": 999,
+      "latent_mse": 0.0006076532881706953
+    },
+    {
+      "sample": 1,
+      "timestep": 100,
+      "latent_mse": 0.00038045583642087877
+    },
+    {
+      "sample": 1,
+      "timestep": 500,
+      "latent_mse": 0.0003830517234746367
+    },
+    {
+      "sample": 1,
+      "timestep": 999,
+      "latent_mse": 0.0003859704884234816
+    },
+    {
+      "sample": 2,
+      "timestep": 100,
+      "latent_mse": 0.00024447846226394176
+    },
+    {
+      "sample": 2,
+      "timestep": 500,
+      "latent_mse": 0.0002457273949403316
+    },
+    {
+      "sample": 2,
+      "timestep": 999,
+      "latent_mse": 0.00024712912272661924
+    },
+    {
+      "sample": 3,
+      "timestep": 100,
+      "latent_mse": 0.0004389455425553024
+    },
+    {
+      "sample": 3,
+      "timestep": 500,
+      "latent_mse": 0.0004490245773922652
+    },
+    {
+      "sample": 3,
+      "timestep": 999,
+      "latent_mse": 0.00045375432819128036
+    }
+  ],
+  "original_ddpm_oracle": "passed"
+}
